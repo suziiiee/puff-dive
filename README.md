@@ -27,9 +27,11 @@ Pass 10 gaps to clear a level. Clearing a level unlocks it on the start screen.
 |-------|-----------------|---------|-----------|-----------------------------------------|
 | 1     | Sunny Shallows  | 150→178 | 170→152   | Bright water, sun glare, fish school, sea fans; still gaps |
 | 2     | Kelp Forest     | 180→205 | 152→140   | Swaying background kelp, mossy rocks; ~45% of gaps bob |
-| 3     | Midnight Trench | 205→235 | 142→128   | Endless; rock walls, glowing plankton, anglerfish, dark rock floor, lit only around the fish; ~65% bob |
+| 3     | Midnight Trench | 200→222 | 144→136   | Rock walls, glowing plankton, anglerfish, dark rock floor, lit only around the fish; ~60% bob |
+| 4     | Haunted Wreck   | 215→230 | 138→130   | A little spooky: sunken ship, ghosts, blinking red eyes, chains, bones, flickering dark; dead kelp and bone-white coral; ~70% bob |
+| 5     | Blossom Lagoon  | 222→235 | 134→128   | Endless; happy pastel water, rainbow, falling petals, flower meadow, smiling fish, blossoms on every obstacle; ~60% bob |
 
-Each level's scenery is drawn by `drawShallows`, `drawKelpForest` and `drawTrench` (the `SCENES` list); scenes crossfade on level-up. Level settings live in the `LV` array at the top of `js/game.js`; `GOAL` sets gaps per level.
+Each level's scenery is drawn by `drawShallows`, `drawKelpForest`, `drawTrench`, `drawWreck` and `drawBlossom` (the `SCENES` list); obstacle colours come from each level's `pal` (`k1`–`k5` kelp, `c1`–`c5` coral); scenes crossfade on level-up. Level settings live in the `LV` array at the top of `js/game.js`; `GOAL` sets gaps per level.
 
 ## Files
 
