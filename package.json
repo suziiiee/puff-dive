@@ -1,0 +1,11 @@
+{
+  "name": "puff-dive",
+  "version": "1.0.0",
+  "description": "A one-button underwater arcade game: puff up a pufferfish and slip between kelp and coral.",
+  "private": true,
+  "scripts": {
+    "start": "npx --yes serve -l 3000 .",
+    "check": "node --check js/game.js"
+  },
+  "license": "MIT"
+}
