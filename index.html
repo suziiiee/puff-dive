@@ -2,9 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#062f40">
 <title>Puff Dive</title>
-<meta name="claude:search" content="Puff Dive is a one-button arcade game: tap, click or press Space to puff up a yellow pufferfish and rise (quick taps stack for a bigger boost), then sink between hanging kelp and coral columns. Grab glowing pearls for bonus points and to change the fish's colour. Five levels get faster as you dive: sunny shallows, a swaying kelp forest, a midnight trench with glowing plankton, a spooky haunted shipwreck with ghosts and red eyes, and a happy blossom lagoon full of petals and flowers. An endless tap-to-fly style game.">
+<meta name="claude:search" content="Puff Dive is a one-button arcade game: tap, click or press Space to puff up a yellow pufferfish and rise (quick taps stack for a bigger boost), then sink between hanging kelp and coral columns. Grab glowing pearls for bonus points and to change the fish's colour. Two hundred levels get harder as you dive, from sunny shallows and a kelp forest through a haunted wreck, a blossom lagoon, a rainbow reef, a hurricane, autumn aurora lights, a frozen grotto, a cosmic deep, volcano vents, a jellyfish bloom, a sunken city, candy cove, treasure bay, glowing mushroom caves, whirlpool rapids, a lantern festival, a neon reef and a dragon's abyss. From level 21 sea mines appear in the gaps, through coral castles, a pirate battle, a crystal mine, penguins, sharks, a kraken's lair and a robot reef. From level 35 to 50 a hunting shark lunges across the screen, past a sunken library, a carnival, a whale and a shark fortress. From level 51 the water flows faster, through fireworks, a snow globe, a rocket launch, a honey hive, a pixel sea, dolphins, a chessboard and comets, to an endless heart of the ocean. Hold the button to puff into a big spiky ball that sinks slowly and smashes glass bottles. Currents push the fish up or down, jellyfish bounce it and turtles give free rides. Anchors swing, clams snap shut, coral closes in and eels shoot out of holes. Heart bubbles give a 10-second shield. An endless tap-to-fly style game.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
@@ -14,6 +15,7 @@
   <h1>Puff Dive</h1>
   <div class="hud">
     <span class="best">Best<b id="bs">0</b></span>
+    <button id="restart" type="button" title="Restart (R) · Pause (P or Esc)">Restart</button>
     <button id="mute" type="button" aria-pressed="false">Sound on</button>
   </div>
 </header>
@@ -22,8 +24,40 @@
     <canvas id="cv" aria-label="Puff Dive game"></canvas>
     <div id="card" class="card"></div>
   </div>
+  <div id="rotate" role="alert">Turn your phone upright to play</div>
 </main>
-<p class="hint">Tap, click or press Space to puff up. Tap quickly to climb faster. Pearls are worth +2. Pass 10 gaps to reach the next level.</p>
+<p class="hint">Tap, click or press Space to swim up; tap quickly to climb faster. Hold it to puff into a big spiky ball: you sink slowly and smash bottles, but you're wider. Ride the currents, bounce on jellyfish and catch a turtle for a free ride. Watch out for swinging anchors, snapping clams, grabby coral and eels! Pearls are worth +2. Grab a heart bubble for a 10-second shield. Levels 21 to 34 have bombs; from 35 to 50 a shark hunts you, so swim out of the red lane fast! From level 51 the water flows faster. Pass 10 gaps to reach the next level. P or Esc pauses, R restarts.</p>
+<!-- scripts share one scope and must load in this order -->
+<script src="js/core.js"></script>
+<script src="js/levels.js"></script>
+<script src="js/skins.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/scenes-1.js"></script>
+<script src="js/scenes-2.js"></script>
+<script src="js/scenes-3.js"></script>
+<script src="js/scenes-4.js"></script>
+<script src="js/scenes-5.js"></script>
+<script src="js/scenes-6.js"></script>
+<script src="js/scenes-7.js"></script>
+<script src="js/scenes-8.js"></script>
+<script src="js/scenes-9.js"></script>
+<script src="js/scenes-10.js"></script>
+<script src="js/scenes-11.js"></script>
+<script src="js/scenes-12.js"></script>
+<script src="js/scenes-13.js"></script>
+<script src="js/scenes-14.js"></script>
+<script src="js/scenes-15.js"></script>
+<script src="js/scenes-16.js"></script>
+<script src="js/scenes-17.js"></script>
+<script src="js/scenes-18.js"></script>
+<script src="js/scenes-19.js"></script>
+<script src="js/scenes-20.js"></script>
+<script src="js/draw.js"></script>
+<script src="js/sealife.js"></script>
+<script src="js/movers.js"></script>
+<script src="js/legend.js"></script>
+<script src="js/depths.js"></script>
+<script src="js/ui.js"></script>
 <script src="js/game.js"></script>
 </body>
 </html>

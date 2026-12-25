@@ -8,19 +8,20 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow:hidden;display:flex;flex-direction:column;-webkit-user-select:none;user-select:none}
-.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px max(16px,4vw)}
+body{height:100vh;height:100dvh;margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow:hidden;display:flex;flex-direction:column;-webkit-user-select:none;user-select:none}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:max(10px,env(safe-area-inset-top)) max(16px,4vw,env(safe-area-inset-right)) 10px max(16px,4vw,env(safe-area-inset-left))}
 h1{margin:0;font:400 clamp(28px,5vw,40px)/1.05 "Lilita One",system-ui,sans-serif;letter-spacing:-.01em;color:var(--sun)}
-.hud{display:flex;align-items:center;gap:14px}
+.hud{display:flex;align-items:center;gap:14px;flex:none}
+.hud button{white-space:nowrap}
 .best{font-weight:800;white-space:nowrap}
 .best b{font:400 22px "Lilita One",sans-serif;color:var(--sun);margin-left:4px}
 button{font:800 16px Nunito,system-ui,sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid currentColor;background:transparent;color:var(--ink);cursor:pointer}
 button:hover{background:color-mix(in srgb,var(--ink) 14%,transparent)}
 button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
-#wrap{flex:1;display:grid;place-items:center;padding:0 16px 8px;min-height:0}
-#stage{position:relative;border-radius:22px;overflow:hidden;border:6px solid #0a2a38;box-shadow:0 0 0 2px #2aa7c0 inset;touch-action:manipulation;cursor:pointer}
-canvas{display:block;width:100%;height:100%}
-.card{position:absolute;left:50%;bottom:15%;transform:translateX(-50%);width:min(82%,300px);background:#fffaf0;color:#08303f;border-radius:18px;padding:16px 18px 18px;text-align:center;box-shadow:0 6px 0 #0a2a38;pointer-events:none}
+#wrap{flex:1;display:grid;place-items:center;padding:0 16px max(8px,env(safe-area-inset-bottom));min-height:0}
+#stage{position:relative;border-radius:22px;overflow:hidden;border:6px solid #0a2a38;box-shadow:0 0 0 2px #2aa7c0 inset;touch-action:manipulation;-webkit-touch-callout:none;cursor:pointer;container-type:size}
+canvas{display:block;width:100%;height:100%;touch-action:none}
+.card{position:absolute;left:50%;bottom:15%;transform:translateX(-50%);width:min(86%,300px);max-height:calc(85% - 8px);background:#fffaf0;color:#08303f;border-radius:18px;padding:16px 18px 18px;text-align:center;box-shadow:0 6px 0 #0a2a38;pointer-events:none}
 .card[hidden]{display:none}
 .card h2{margin:0 0 4px;font:400 30px/1.05 "Lilita One",sans-serif;color:#e2483c}
 .card p{margin:0 0 12px;font-size:15px}
@@ -31,10 +32,61 @@ canvas{display:block;width:100%;height:100%}
 .card button{pointer-events:auto;background:var(--coral);border-color:var(--coral);color:#fff;font-size:18px;padding:0 26px}
 .card button:hover{background:#e2483c}
 .card .lvl{font-size:13px;font-weight:800;margin:0 0 4px}
-.card .lv{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin:0 0 12px}
-.card .lv button{background:transparent;border-color:#08303f;color:#08303f;font:400 18px "Lilita One",sans-serif;padding:0;width:44px;min-height:44px}
+.card .lv{display:flex;justify-content:center;gap:5px;flex-wrap:wrap;margin:0 0 12px}
+.card .lv button{background:transparent;border-color:#08303f;color:#08303f;font:400 16px "Lilita One",sans-serif;padding:0;width:32px;min-height:34px;border-width:2px}
 .card .lv button:hover{background:#08303f1a}
 .card .lv button[aria-pressed=true]{background:var(--sun);border-color:#08303f}
+.card .tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;max-width:256px;margin:0 auto 6px}
+.card .tabs button{min-height:30px;font-size:13px;padding:0;white-space:nowrap;min-width:0;background:transparent;border-color:#08303f;color:#08303f}
+.card .tabs button[aria-pressed=true]{background:#08303f;color:#fff}
 .card .lv button:disabled{opacity:.45;cursor:not-allowed;background:transparent}
+.card .row{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.card .row button{padding:0 18px}
+.card button.alt{background:transparent;border-color:#08303f;color:#08303f}
+.card button.alt:hover{background:#08303f1a}
 .hint{margin:0;padding:0 16px 12px;text-align:center;font-size:14px;opacity:.9}
+/* how-to-play card: the only card you can scroll (and tapping it doesn't swim) */
+.card.help{pointer-events:auto;overflow-y:auto;bottom:50%;transform:translate(-50%,50%);max-height:calc(100% - 20px);cursor:auto;text-align:left}
+.card.help h2{text-align:center}
+.card.help ul{margin:4px 0 12px;padding-left:18px;font-size:14px;line-height:1.4}
+.card.help li{margin-bottom:5px}
+.card.help #go{display:block;margin:0 auto}
+#rotate{display:none;position:fixed;inset:0;z-index:5;background:var(--bg);color:var(--sun);font:400 26px/1.2 "Lilita One",sans-serif;align-items:center;justify-content:center;text-align:center;padding:24px}
+@media(orientation:landscape) and (max-height:500px) and (pointer:coarse){#rotate{display:flex}}
+/* phones and short windows: the long hint moves into "How to play" so the tank gets the room */
+@media(max-width:600px),(max-height:820px){.hint{display:none}}
+@media(max-width:440px){
+  .bar{gap:8px;padding-left:max(10px,env(safe-area-inset-left));padding-right:max(10px,env(safe-area-inset-right));padding-bottom:8px}
+  h1{font-size:25px}
+  .hud{gap:6px}
+  .best{font-size:14px}.best b{font-size:19px;margin-left:2px}
+  .hud button{min-height:38px;padding:0 11px;font-size:14px}
+  #wrap{padding-left:8px;padding-right:8px}
+  #stage{border-width:4px;border-radius:18px}
+}
+@media(max-width:350px){h1{font-size:21px}.hud button{padding:0 9px;font-size:13px}.best{font-size:13px}}
+/* small tanks: tighter cards so everything fits */
+@container (max-height:620px){
+  .card{padding:12px 12px 14px;bottom:10%;max-height:calc(90% - 8px);border-radius:16px}
+  .card h2{font-size:25px}
+  .card p{font-size:13.5px;line-height:1.35;margin-bottom:8px}
+  .card .nums{gap:16px;margin:4px 0 8px}.card .nums b{font-size:27px}
+  .card .lv{gap:4px;margin-bottom:8px}
+  .card .lv button{width:29px;min-height:29px;font-size:14px}
+  .card .tabs button{min-height:27px;font-size:12px}
+  .card button{min-height:40px;font-size:16px;padding:0 20px}
+  .card .row button{padding:0 14px}
+  .card.help ul{font-size:13px}
+}
+@container (max-height:500px){
+  .card{padding:10px 10px 12px;bottom:6%;max-height:calc(94% - 6px)}
+  .card h2{font-size:22px}
+  .card p{font-size:12.5px}
+  .card .lvl{font-size:12px;margin-bottom:2px}
+  .card .lv{gap:3px;margin-bottom:6px}
+  .card .lv button{width:26px;min-height:26px;font-size:13px}
+  .card .tabs{margin-bottom:4px}.card .tabs button{min-height:24px;font-size:11px}
+  .card button{min-height:36px;font-size:15px}
+  .card .nums b{font-size:23px}
+}
 @media(prefers-reduced-motion:reduce){.card{transition:none}}
